@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moe-expert-forecast"
+version = "1.0.0"
+description = "Forecast which experts of a Mixture-of-Experts model will be needed soon, and keep those on the GPU"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2"]
+dev = ["torch>=2.2", "pytest>=8", "matplotlib>=3.8"]
+
+[tool.setuptools]
+packages = ["expert_forecast"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

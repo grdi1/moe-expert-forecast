@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The loop that runs once per window</title>
+  <desc id="d">The language model writes about two tokens. The forecaster reads which experts it used and its hidden state, and predicts how often each expert will be used in the next 64 windows. The controller swaps the best missing experts into GPU memory and drops the least useful ones, ready for a coming window.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#666"/></marker>
+  </defs>
+  <rect width="960" height="372" rx="10" fill="#fff"/>
+  <g fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#a)">
+    <path d="M300 96H352"/>
+    <path d="M608 96H660"/>
+    <path d="M792 160V222"/>
+    <path d="M164 222V166"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="28" y="32" width="272" height="128" rx="8" fill="#f5f5f5" stroke="#c9c9c9"/>
+    <rect x="356" y="32" width="252" height="128" rx="8" fill="#e9f2fd" stroke="#257de0"/>
+    <rect x="664" y="32" width="268" height="128" rx="8" fill="#e9f2fd" stroke="#257de0"/>
+    <rect x="28" y="226" width="904" height="118" rx="8" fill="#f5f5f5" stroke="#c9c9c9"/>
+  </g>
+  <g fill="#191919" font-size="17" font-weight="600">
+    <text x="46" y="62">1  Language model</text>
+    <text x="374" y="62">2  Forecaster</text>
+    <text x="682" y="62">3  Controller</text>
+    <text x="46" y="256">4  Where the 24,576 experts are</text>
+  </g>
+  <g fill="#444" font-size="14.5">
+    <text x="46" y="90">Checks a few guessed tokens and</text>
+    <text x="46" y="110">keeps about two (one “window”).</text>
+    <text x="46" y="138">Uses a few experts in each layer.</text>
+    <text x="374" y="90">2.5M parameters. Predicts how</text>
+    <text x="374" y="110">often each expert will be used</text>
+    <text x="374" y="130">in the next 64 windows.</text>
+    <text x="682" y="90">Swaps the most useful missing</text>
+    <text x="682" y="110">experts in and the least useful</text>
+    <text x="682" y="130">ones out, up to 96 per window.</text>
+  </g>
+  <g>
+    <rect x="46" y="272" width="276" height="34" rx="4" fill="#257de0"/>
+    <rect x="324" y="272" width="590" height="34" rx="4" fill="#dcdcdc"/>
+    <text x="60" y="294" fill="#fff" font-size="14.5" font-weight="600">On the two GPUs: 32%, fast</text>
+    <text x="338" y="294" fill="#333" font-size="14.5">Only in RAM: 68%, slower when needed</text>
+    <text x="46" y="329" fill="#444" font-size="14.5">Choosing and copying run beside the model, so it does not wait for them.</text>
+  </g>
+  <g fill="#666" font-size="13">
+    <text x="176" y="198">reads experts</text>
+    <text x="804" y="198">copies experts</text>
+  </g>
+</svg>

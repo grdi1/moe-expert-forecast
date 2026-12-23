@@ -1,0 +1,97 @@
+{
+ "speed": {
+  "title": "Text generation speed",
+  "axis": "tokens per second (bar: mean, dots: single engine starts)",
+  "limit": 60,
+  "panels": [
+   {
+    "title": "Two 24 GB cards (TITAN RTX + RTX 3090)",
+    "rows": [
+     [
+      "Engine as I ran it before",
+      [
+       44.913,
+       44.769,
+       44.241
+      ],
+      false
+     ],
+     [
+      "+ no copying back",
+      [
+       46.298,
+       46.127,
+       46.344
+      ],
+      false
+     ],
+     [
+      "+ simple rule, tuned",
+      [
+       49.636,
+       49.601,
+       49.173
+      ],
+      false
+     ],
+     [
+      "+ learned forecast",
+      [
+       53.249,
+       53.318,
+       53.656,
+       53.094,
+       53.302,
+       53.379
+      ],
+      true
+     ]
+    ]
+   },
+   {
+    "title": "One 24 GB card (RTX 3090)",
+    "rows": [
+     [
+      "Engine as I ran it before",
+      [
+       31.862,
+       33.35,
+       33.443
+      ],
+      false
+     ],
+     [
+      "+ no copying back",
+      [
+       40.806,
+       40.615,
+       40.085
+      ],
+      false
+     ],
+     [
+      "+ simple rule, tuned",
+      [
+       42.597,
+       42.594,
+       42.278
+      ],
+      false
+     ],
+     [
+      "+ learned forecast",
+      [
+       45.176,
+       45.158,
+       44.561,
+       44.839,
+       44.649,
+       44.684
+      ],
+      true
+     ]
+    ]
+   }
+  ]
+ }
+}
